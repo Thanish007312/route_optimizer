@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Route Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        iframe { width: 100%; height: 80vh; border: none; }
+        .info { text-align: center; padding: 20px; background: #f7f9fc; }
+        table { margin: auto; border-collapse: collapse; }
+        td, th { padding: 8px 15px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h2>Route from {{start}} → {{end}}</h2>
+        <p><strong>Distance:</strong> {{distance}} km</p>
+        <p><strong>Estimated Time:</strong> {{time}} hours</p>
+        <table>
+            <tr><th>Fuel Type</th><th>Fuel Consumed (L)</th></tr>
+            {% for fuel, usage in fuel_usage.items() %}
+            <tr><td>{{fuel}}</td><td>{{usage}}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    <iframe src="/templates/map.html"></iframe>
+</body>
+</html>

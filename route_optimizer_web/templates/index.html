@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Nadu Route Optimizer</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #fff; margin-bottom: 25px; }
+    form {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    select, button {
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid #555;
+      border-radius: 5px;
+      background: #222;
+      color: white;
+    }
+    button {
+      background-color: white;
+      color: black;
+      cursor: pointer;
+    }
+    button:hover { background-color: #555; color: white; }
+    iframe {
+      border: 2px solid white;
+      border-radius: 10px;
+      width: 90%;
+      height: 500px;
+      margin-top: 20px;
+    }
+    .info-box {
+      background: #111;
+      border-radius: 10px;
+      padding: 15px;
+      width: 60%;
+      margin: 20px auto;
+      text-align: left;
+    }
+    .info-box h2 { color: #ffcc00; }
+    ul { list-style: none; padding: 0; }
+    li { color: #ccc; }
+  </style>
+</head>
+<body>
+  <h1>🛣 Tamil Nadu Route Optimizer</h1>
+
+  <form method="POST">
+    <label for="start">Start:</label>
+    <select name="start" required>
+      {% for city in cities %}
+        <option value="{{ city }}">{{ city }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="end">End:</label>
+    <select name="end" required>
+      {% for city in cities %}
+        <option value="{{ city }}">{{ city }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Find Route</button>
+  </form>
+
+  {% if route_generated %}
+  <div class="info-box">
+    <h2>📍 Route Summary</h2>
+    <p><b>Start:</b> {{ request.form.start }}</p>
+    <p><b>End:</b> {{ request.form.end }}</p>
+    <p><b>Total Distance:</b> {{ distance }} km</p>
+    <p><b>Travel Time:</b> {{ fuel.Time }}</p>
+    <p><b>Fuel Consumption:</b></p>
+    <ul>
+      <li>Petrol – {{ fuel.Petrol }} L</li>
+      <li>Diesel – {{ fuel.Diesel }} L</li>
+      <li>LPG – {{ fuel.LPG }} L</li>
+    </ul>
+    <p><b>Route:</b> {{ path }}</p>
+  </div>
+
+  <iframe src="{{ map_url }}"></iframe>
+  {% endif %}
+</body>
+</html>
